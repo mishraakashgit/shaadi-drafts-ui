@@ -24,6 +24,19 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// Static invitation websites in public/invite/<couple>/ load Google Fonts and play a generated
+// soundtrack (a blob: audio URL), so they get a slightly wider policy than the rest of the site.
+const inviteCsp = csp
+  .replace(
+    "style-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  )
+  .replace("font-src 'self'", "font-src 'self' https://fonts.gstatic.com")
+  .concat("; media-src 'self' blob:");
+
+/** Sample invitation websites, served as static pages from public/invite/<slug>/index.html. */
+const invites = ["yogi-utkarsha"];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Amplify sets AWS_COMMIT_ID per build. Tagging assets with it lets a browser holding a page from an
@@ -31,7 +44,21 @@ const nextConfig: NextConfig = {
   deploymentId: process.env.AWS_COMMIT_ID?.slice(0, 12),
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      // Listed after the site-wide rule so its Content-Security-Policy wins on these paths
+      {
+        source: "/invite/:path*",
+        headers: [{ key: "Content-Security-Policy", value: inviteCsp }],
+      },
+    ];
+  },
+  async rewrites() {
+    // Serve /invite/<slug> from the folder's index.html without showing it in the address bar
+    return invites.map((slug) => ({
+      source: `/invite/${slug}`,
+      destination: `/invite/${slug}/index.html`,
+    }));
   },
   async redirects() {
     // The old site was served as a single static file.

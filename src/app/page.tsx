@@ -7,28 +7,23 @@ import { ArrowIcon, InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { CardSlides } from "@/components/card-slides";
 import { Carousel } from "@/components/carousel";
 import { HeroShowcase } from "@/components/hero-showcase";
-import { OfferBar, OfferPrice, OrderLink } from "@/components/launch-offer";
+import { OfferBar } from "@/components/offer-bar";
 import { QuickViewTrigger } from "@/components/quick-view";
 import { SectionHead } from "@/components/section-head";
 import { FestiveBackground } from "@/components/festive-background";
-import { dulheRaja, offerActive } from "@/content/dulhe-raja";
+import { dulheRaja } from "@/content/dulhe-raja";
 import { founder } from "@/content/founder";
 import { occasions, services } from "@/content/occasions";
 import { site } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
 import { referralOffer, work } from "@/content/work";
 import { formatRupees } from "@/lib/format";
-import { dulheRajaView, referralUrl, workView } from "@/lib/quick-view";
-
-// Re-render hourly so the November launch offer drops off on time.
-export const revalidate = 3600;
+import { dulheRajaOrderUrl, dulheRajaView, referralUrl, workView } from "@/lib/quick-view";
 
 export default function Home() {
-  const offer = offerActive();
-
   return (
     <>
-      <OfferBar initial={offer} />
+      <OfferBar />
       <Header />
       <main id="main">
         {/* The festive scene stays pinned behind everything from the hero down to the founder */}
@@ -43,7 +38,7 @@ export default function Home() {
             </div>
           </div>
           <Hero />
-          <LaunchOffer offer={offer} />
+          <DulheRaja />
           <Marquee />
           <Occasions />
           <ReferralOffer />
@@ -98,12 +93,12 @@ function Hero() {
   );
 }
 
-function LaunchOffer({ offer }: { offer: boolean }) {
+function DulheRaja() {
   const view = dulheRajaView();
   const [cover, , , wrong] = dulheRaja.pages;
   return (
     <section
-      id="launch-offer"
+      id="dulhe-raja"
       className="bg-crimson relative isolate overflow-hidden py-20 text-white md:py-28"
     >
       <div
@@ -138,18 +133,22 @@ function LaunchOffer({ offer }: { offer: boolean }) {
         </div>
 
         <div data-reveal style={{ ["--reveal-delay" as string]: "120ms" }} className="lg:order-1">
-          <p className="eyebrow text-gold-soft">New launch · For the groom-to-be</p>
+          <p className="eyebrow text-gold-soft">For the groom-to-be</p>
           <h2 className="mt-5 text-5xl leading-[1] md:text-7xl">
             Dulhe Raja, <em className="text-gold-soft">reporting for duty!</em>
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/80">{dulheRaja.blurb}</p>
-          <div className="mt-8">
-            <OfferPrice initial={offer} />
-          </div>
+          <p className="mt-8 font-serif text-5xl leading-none">{formatRupees(dulheRaja.price)}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <OrderLink initial={offer} className={buttonClass("light")}>
+            <a
+              href={dulheRajaOrderUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+              className={buttonClass("light")}
+            >
               <WhatsAppIcon className="size-4" /> Order on WhatsApp
-            </OrderLink>
+            </a>
             <ButtonLink href={dulheRaja.href} variant="ghostLight" className="group">
               See every page{" "}
               <ArrowIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
