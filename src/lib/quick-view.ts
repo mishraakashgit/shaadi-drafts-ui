@@ -1,5 +1,5 @@
 import type { Hamper } from "@/content/diwali";
-import { dulheRaja, offerActive } from "@/content/dulhe-raja";
+import { dulheRaja } from "@/content/dulhe-raja";
 import { formatRupees } from "./format";
 import { referralOffer, type WorkPiece } from "@/content/work";
 import { whatsappUrl } from "./whatsapp";
@@ -72,26 +72,21 @@ export function workView(w: WorkPiece): QuickViewItem {
   };
 }
 
+/** WhatsApp link for ordering the Dulhe Raja quiz. */
+export function dulheRajaOrderUrl() {
+  return whatsappUrl(`Hi Shaadi Drafts! I'd like to order "${dulheRaja.name}".`);
+}
+
 export function dulheRajaView(): QuickViewItem {
-  const active = offerActive();
   return {
     title: dulheRaja.name,
     eyebrow: dulheRaja.occasion,
     description: dulheRaja.blurb,
     images: dulheRaja.pages.map((p) => ({ src: p.image, alt: p.alt, label: p.caption })),
     items: [...dulheRaja.inside],
-    note: active
-      ? `${formatRupees(dulheRaja.offerPrice)} all November (regular price ${formatRupees(dulheRaja.price)})`
-      : formatRupees(dulheRaja.price),
+    note: formatRupees(dulheRaja.price),
     contain: true,
-    cta: {
-      href: whatsappUrl(
-        `Hi Shaadi Drafts! I'd like to order "${dulheRaja.name}"${
-          active ? ` at the November price of ${formatRupees(dulheRaja.offerPrice)}` : ""
-        }.`,
-      ),
-      label: "Order on WhatsApp",
-    },
+    cta: { href: dulheRajaOrderUrl(), label: "Order on WhatsApp" },
   };
 }
 

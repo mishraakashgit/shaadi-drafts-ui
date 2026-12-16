@@ -7,19 +7,16 @@ import { Carousel } from "@/components/carousel";
 import { EnquireSection } from "@/components/enquire-section";
 import { Header } from "@/components/header";
 import { ArrowIcon, WhatsAppIcon } from "@/components/icons";
-import { OfferPrice, OrderLink } from "@/components/launch-offer";
 import { QuickViewTrigger } from "@/components/quick-view";
 import { SectionHead } from "@/components/section-head";
-import { dulheRaja, offerActive } from "@/content/dulhe-raja";
+import { dulheRaja } from "@/content/dulhe-raja";
+import { formatRupees } from "@/lib/format";
 import { site } from "@/content/site";
-import { dulheRajaView } from "@/lib/quick-view";
-
-// Re-render hourly so the price and structured data drop the offer when November ends.
-export const revalidate = 3600;
+import { dulheRajaOrderUrl, dulheRajaView } from "@/lib/quick-view";
 
 const title = "Dulhe Raja Quiz: A Surprise Gift for the Groom";
 const description =
-  "A personalised, clickable quiz from the bride to her groom: cheeky Hinglish questions, your photos and a love note at the end. ₹499 instead of ₹999 all November.";
+  "A personalised, clickable quiz from the bride to her groom: cheeky Hinglish questions, your photos and a love note at the end. ₹999.";
 
 export const metadata: Metadata = {
   title,
@@ -42,7 +39,6 @@ export const metadata: Metadata = {
 };
 
 export default function DulheRajaPage() {
-  const active = offerActive();
   const view = dulheRajaView();
   const [cover, , , wrong, , , , love] = dulheRaja.pages;
 
@@ -56,8 +52,7 @@ export default function DulheRajaPage() {
     offers: {
       "@type": "Offer",
       priceCurrency: "INR",
-      price: active ? dulheRaja.offerPrice : dulheRaja.price,
-      ...(active ? { priceValidUntil: "2026-11-30" } : {}),
+      price: dulheRaja.price,
       availability: "https://schema.org/InStock",
       url: `${site.url}${dulheRaja.href}`,
     },
@@ -95,18 +90,19 @@ export default function DulheRajaPage() {
               <p className="mt-6 max-w-md text-lg leading-relaxed text-white/80">
                 {dulheRaja.blurb}
               </p>
-              <div className="mt-8">
-                <OfferPrice initial={active} size="lg" />
-                {active && (
-                  <p className="mt-3 text-sm text-white/65">
-                    Launch offer, until 30 November 2026.
-                  </p>
-                )}
-              </div>
+              <p className="mt-8 font-serif text-6xl leading-none md:text-7xl">
+                {formatRupees(dulheRaja.price)}
+              </p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <OrderLink initial={active} className={`${buttonClass("light")} group`}>
+                <a
+                  href={dulheRajaOrderUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-magnetic
+                  className={buttonClass("light")}
+                >
                   <WhatsAppIcon className="size-4" /> Order on WhatsApp
-                </OrderLink>
+                </a>
                 <a href="#pages" className={buttonClass("ghostLight")}>
                   Flip through it
                 </a>
@@ -246,15 +242,18 @@ export default function DulheRajaPage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-8">
-                <OfferPrice initial={active} tone="ink" />
-              </div>
-              <OrderLink
-                initial={active}
+              <p className="mt-8 font-serif text-5xl leading-none">
+                {formatRupees(dulheRaja.price)}
+              </p>
+              <a
+                href={dulheRajaOrderUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
                 className={`${buttonClass("solid")} mt-7 w-full sm:w-fit`}
               >
                 <WhatsAppIcon className="size-4" /> Order on WhatsApp
-              </OrderLink>
+              </a>
               <p className="text-ink-soft mt-5 text-sm">
                 Want something to hold too? Pair it with a{" "}
                 <Link href="/work?c=wedding" className="text-ink underline underline-offset-4">

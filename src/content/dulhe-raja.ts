@@ -1,8 +1,5 @@
-// "Dulhe Raja, Reporting for Duty!": the clickable quiz a bride sends her groom. Launch product,
-// 50% off for November 2026. Page photos come from the sample in assets/photos/work/dulhe-raja-*.
-
-/** The launch offer runs until the start of this day in India (so through 30 November 2026). */
-export const OFFER_ENDS = "2026-12-01";
+// "Dulhe Raja, Reporting for Duty!": the clickable quiz a bride sends her groom.
+// Page photos come from the sample in assets/photos/work/dulhe-raja-*.
 
 export const dulheRaja = {
   slug: "dulhe-raja",
@@ -11,8 +8,6 @@ export const dulheRaja = {
   tagline: "A highly unofficial test for the future dulha.",
   occasion: "Digital surprise for the groom",
   price: 999,
-  offerPrice: 499,
-  offerLabel: "50% off all November",
   blurb: "A personalised, clickable quiz from the bride to her groom, ending with your love note.",
   inside: [
     "Personalised with your photos and names",
@@ -87,17 +82,8 @@ export const dulheRaja = {
       a: "Yes. Every test is written for your story. Tell us your inside jokes and wedding-planning moments, and we'll build the questions and answers around them.",
     },
     {
-      q: "How does the November offer work?",
-      a: "Order any time until 30 November 2026 and pay ₹499 instead of ₹999.",
-    },
-    {
       q: "How do I order?",
       a: "Message us on WhatsApp at +91 83290 49746 or on Instagram at @shaadi_drafts. We'll ask for your photos and story and get started.",
     },
   ],
 } as const;
-
-/** Whether the launch price applies at `now`. */
-export function offerActive(now: Date = new Date()): boolean {
-  return now.getTime() < Date.parse(`${OFFER_ENDS}T00:00:00+05:30`);
-}
