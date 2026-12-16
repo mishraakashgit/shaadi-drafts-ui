@@ -24,7 +24,7 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
-// Static invitation websites in public/invite/<couple>/ load Google Fonts and play a generated
+// Invitation websites at /invite/<slug> (see content/invites.ts) load Google Fonts and play a generated
 // soundtrack (a blob: audio URL), so they get a slightly wider policy than the rest of the site.
 const inviteCsp = csp
   .replace(
@@ -33,9 +33,6 @@ const inviteCsp = csp
   )
   .replace("font-src 'self'", "font-src 'self' https://fonts.gstatic.com")
   .concat("; media-src 'self' blob:");
-
-/** Sample invitation websites, served as static pages from public/invite/<slug>/index.html. */
-const invites = ["yogi-utkarsha"];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -52,13 +49,6 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Content-Security-Policy", value: inviteCsp }],
       },
     ];
-  },
-  async rewrites() {
-    // Serve /invite/<slug> from the folder's index.html without showing it in the address bar
-    return invites.map((slug) => ({
-      source: `/invite/${slug}`,
-      destination: `/invite/${slug}/index.html`,
-    }));
   },
   async redirects() {
     // The old site was served as a single static file.
