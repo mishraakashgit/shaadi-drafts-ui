@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yogi & Utkarsha | Wedding invitation</title>
-<!-- Served from /invite/yogi-utkarsha, so relative image paths resolve inside this folder -->
-<base href="/invite/yogi-utkarsha/">
 <meta name="description" content="Yogi & Utkarsha's wedding invitation website, handcrafted by Shaadi Drafts.">
 <meta property="og:title" content="Yogi & Utkarsha | Wedding invitation">
 <meta property="og:description" content="A wedding invitation website by Shaadi Drafts: events, dress codes, RSVP on WhatsApp and games for your guests.">
@@ -518,7 +516,7 @@ button.tag:focus-visible{outline:3px solid #7a1f2b;outline-offset:6px}
 
 <div id="gate">
  <div class="cover">
-  <img class="art" id="coverArt" src="cover-caricature-classic.jpg" width="900" height="1256" alt="Caricature: tall Yogi, a software engineer with laptop, headphones and ID badge, and Utkarsha, an architect in a hard hat and safety vest, standing on a ladder to whisper in his ear">
+  <img class="art" id="coverArt" src="/invite/yogi-utkarsha/cover-caricature-classic.jpg" width="900" height="1256" alt="Caricature: tall Yogi, a software engineer with laptop, headphones and ID badge, and Utkarsha, an architect in a hard hat and safety vest, standing on a ladder to whisper in his ear">
   <div class="cv-text">
    <h1 class="cv-names"><span id="cvG">Yogi</span> <i>&amp;</i> <span id="cvB">Utkarsha</span></h1>
    <p class="cv-sub">Invite you for celebrations</p>
@@ -566,7 +564,7 @@ button.tag:focus-visible{outline:3px solid #7a1f2b;outline-offset:6px}
    <p class="np-deck">Families approve the plan · Work on “home” to begin at once · Guests summoned as witnesses</p>
    <div class="np-grid">
     <div class="np-col"><p class="dc">Sources close to both families confirm that the long-awaited plans have finally been approved. The architect is said to have drawn the blueprint herself, while the engineer insists the build will ship on time.</p><p>Neighbours report sweets being distributed. Aunties are reportedly already discussing the menu.</p></div>
-    <figure class="np-photo"><div class="pic"><img src="couple-news.jpg" width="800" height="600" alt="Yogi and Utkarsha smiling together, he in a cream kurta, she in a red dupatta"></div><figcaption>The happy couple, pictured moments after the plan was approved.</figcaption></figure>
+    <figure class="np-photo"><div class="pic"><img src="/invite/yogi-utkarsha/couple-news.jpg" width="800" height="600" alt="Yogi and Utkarsha smiling together, he in a cream kurta, she in a red dupatta"></div><figcaption>The happy couple, pictured moments after the plan was approved.</figcaption></figure>
     <div class="np-col"><b>Plan approved</b><p>Both families signed off. No revisions.</p><b>Site</b><p id="npCity"></p><b>Move-in</b><p id="npMove"></p><b>Dress code</b><p>Your finest silks.</p></div>
    </div>
    <p class="np-lede"><b>EXCLUSIVE —</b> In a match arranged by their parents and sealed by their hearts, <span id="npFull"></span> are getting married. Sources confirm the architect has drawn the plans and the engineer has promised zero bugs. Witnesses (that's you) are requested to attend, bless the couple and stay for the feast.</p>
@@ -749,19 +747,19 @@ const W = {
   eventsLede: "Four celebrations, 27 to 29 January",
   /* look: w / w2 = [saree, blouse, border], m / m2 = [kurta, bottoms, accent, nehru jacket?, veshti?] */
   events: [
-    {name:"Engagement", date:"27 January 2027", short:"Wed, 27 Jan", time:"Wednesday · 7:00 pm onwards", venue:"The Lake Garden", city:"Latur", dress:"Cocktail & Indo-western", art:"rings", img:"engagement-lounge.webp", pos:"50% 96%", overlay:"rings", alt:"Illustration: a lantern-lit garden lounge with flower arches, with two engagement rings floating in the evening sky",
-     look:{col:"Cocktail & Indo-western", desc:"Sequinned drapes and capes, sharp tuxedos and bandhgalas", img:"engagement-looks.png", floor:1, fit:"cover", alt:"Outfit ideas: a navy sequinned halter top with flared pants and a sheer cape beside a black tuxedo, and a powder-blue sequinned drape skirt with an embroidered cape beside a powder-blue bandhgala", w:["#f2b5b1","#fbe9dc","#d4a85a"], w2:["#fbe9dc","#f2b5b1","#d4a85a"], m:["#fbf3e6","#fbf3e6","#e9a6a2",1,0], m2:["#f4c6c2","#fbf3e6","#d4a85a",0,0]}},
-    {name:"Haldi", date:"28 January 2027", short:"Thu, 28 Jan", time:"Thursday · 10:00 am", venue:"The Lake Garden", city:"Latur", dress:"Shades of yellow and pink", art:"haldi", img:"haldi-stage-hd.jpg", pos:"50% 60%", ratio:"4/5", overlay:"petals", alt:"Painted illustration: a haldi stage with a giant marigold and white flower fan, a sunflower dome behind a carved golden seat, hanging wicker flower lanterns, a jasmine chandelier and brass urlis of rose and marigold petals",
-     look:{col:"Shades of yellow & pink", desc:"Suits and indo-western sets, kurta pyjamas and pathani suits", img:"haldi-looks-hd.jpg", fit:"cover", alt:"Outfit ideas: a mustard printed sherwani-style jacket with white pants, a yellow embroidered peplum top with flared pants, a pink embellished blouse with a pink floral draped skirt, and a pink printed jacket over a white kurta", w:["#f6c945","#f19b3a","#e86a2a"], w2:["#f19b3a","#f6c945","#d4a85a"], m:["#f6d35a","#fff6e6","#f19b3a",0,0], m2:["#fff6e6","#fff6e6","#f19b3a",1,0]}},
-    {name:"Sangeet", date:"28 January 2027", short:"Thu, 28 Jan", time:"Thursday · 7:30 pm onwards", venue:"Palace Courtyard", city:"Latur", dress:"Gowns for women, blazers and suits for men", art:"sangeet", img:"sangeet-stage-plum.jpg", pos:"50% 74%", overlay:"notes", alt:"Illustration: a midnight-blue stage under a starry sky, with a velvet sofa framed by white roses and blush petals, and gold music notes floating above",
-     look:{col:"Gowns, blazers & suits", desc:"Women: flowing gowns or saree gowns. Men: tailored blazers or classic suits.", img:"sangeet-looks-hd.jpg", fit:"cover", alt:"Outfit ideas: a grey embellished saree gown, a beige blazer with dark trousers, a black suit and tie, and a sage-green satin corset gown", w:["#b9a0d8","#e3e0ee","#c3c3d3"], w2:["#8e7fb8","#e6e2f0","#c3c3d3"], m:["#3a3550","#3a3550","#b9a0d8",0,0], m2:["#e6e2f0","#3a3550","#8e7fb8",1,0]}},
-    {name:"The Wedding", date:"29 January 2027", short:"Fri, 29 Jan", time:"Friday · 7:30 pm onwards", note:"Baraat · 6:00 pm", venue:"Palace Courtyard", city:"Latur", dress:"Traditional ethnic wear", art:"mandap", img:"wedding-mandap-pink.jpg", pos:"50% 55%", ratio:"3/4", overlay:"roses", alt:"Illustration: a bride and groom under a red rose and gold-curtained mandap, with palms, hanging lanterns, a crescent moon and lotus flowers",
-     look:{col:"Traditional ethnic wear", desc:"Women: lehengas, anarkalis or silk sarees. Men: kurta pyjamas, sherwanis or bandhgalas.", img:"wedding-looks.png", floor:1, alt:"Outfit idea: a red paisley-print lehenga with a long jacket and dupatta, beside a matching red paisley kurta with ivory churidar", w:["#9b1f33","#d4a63a","#e0b24a"], w2:["#d4a63a","#9b1f33","#9b1f33"], m:["#fbf3e6","#fbf3e6","#d4a63a",0,1], m2:["#fbf3e6","#fbf3e6","#9b1f33",0,1]}}
+    {name:"Engagement", date:"27 January 2027", short:"Wed, 27 Jan", time:"Wednesday · 7:00 pm onwards", venue:"The Lake Garden", city:"Latur", dress:"Cocktail & Indo-western", art:"rings", img:"/invite/yogi-utkarsha/engagement-lounge.webp", pos:"50% 96%", overlay:"rings", alt:"Illustration: a lantern-lit garden lounge with flower arches, with two engagement rings floating in the evening sky",
+     look:{col:"Cocktail & Indo-western", desc:"Sequinned drapes and capes, sharp tuxedos and bandhgalas", img:"/invite/yogi-utkarsha/engagement-looks.png", floor:1, fit:"cover", alt:"Outfit ideas: a navy sequinned halter top with flared pants and a sheer cape beside a black tuxedo, and a powder-blue sequinned drape skirt with an embroidered cape beside a powder-blue bandhgala", w:["#f2b5b1","#fbe9dc","#d4a85a"], w2:["#fbe9dc","#f2b5b1","#d4a85a"], m:["#fbf3e6","#fbf3e6","#e9a6a2",1,0], m2:["#f4c6c2","#fbf3e6","#d4a85a",0,0]}},
+    {name:"Haldi", date:"28 January 2027", short:"Thu, 28 Jan", time:"Thursday · 10:00 am", venue:"The Lake Garden", city:"Latur", dress:"Shades of yellow and pink", art:"haldi", img:"/invite/yogi-utkarsha/haldi-stage-hd.jpg", pos:"50% 60%", ratio:"4/5", overlay:"petals", alt:"Painted illustration: a haldi stage with a giant marigold and white flower fan, a sunflower dome behind a carved golden seat, hanging wicker flower lanterns, a jasmine chandelier and brass urlis of rose and marigold petals",
+     look:{col:"Shades of yellow & pink", desc:"Suits and indo-western sets, kurta pyjamas and pathani suits", img:"/invite/yogi-utkarsha/haldi-looks-hd.jpg", fit:"cover", alt:"Outfit ideas: a mustard printed sherwani-style jacket with white pants, a yellow embroidered peplum top with flared pants, a pink embellished blouse with a pink floral draped skirt, and a pink printed jacket over a white kurta", w:["#f6c945","#f19b3a","#e86a2a"], w2:["#f19b3a","#f6c945","#d4a85a"], m:["#f6d35a","#fff6e6","#f19b3a",0,0], m2:["#fff6e6","#fff6e6","#f19b3a",1,0]}},
+    {name:"Sangeet", date:"28 January 2027", short:"Thu, 28 Jan", time:"Thursday · 7:30 pm onwards", venue:"Palace Courtyard", city:"Latur", dress:"Gowns for women, blazers and suits for men", art:"sangeet", img:"/invite/yogi-utkarsha/sangeet-stage-plum.jpg", pos:"50% 74%", overlay:"notes", alt:"Illustration: a midnight-blue stage under a starry sky, with a velvet sofa framed by white roses and blush petals, and gold music notes floating above",
+     look:{col:"Gowns, blazers & suits", desc:"Women: flowing gowns or saree gowns. Men: tailored blazers or classic suits.", img:"/invite/yogi-utkarsha/sangeet-looks-hd.jpg", fit:"cover", alt:"Outfit ideas: a grey embellished saree gown, a beige blazer with dark trousers, a black suit and tie, and a sage-green satin corset gown", w:["#b9a0d8","#e3e0ee","#c3c3d3"], w2:["#8e7fb8","#e6e2f0","#c3c3d3"], m:["#3a3550","#3a3550","#b9a0d8",0,0], m2:["#e6e2f0","#3a3550","#8e7fb8",1,0]}},
+    {name:"The Wedding", date:"29 January 2027", short:"Fri, 29 Jan", time:"Friday · 7:30 pm onwards", note:"Baraat · 6:00 pm", venue:"Palace Courtyard", city:"Latur", dress:"Traditional ethnic wear", art:"mandap", img:"/invite/yogi-utkarsha/wedding-mandap-pink.jpg", pos:"50% 55%", ratio:"3/4", overlay:"roses", alt:"Illustration: a bride and groom under a red rose and gold-curtained mandap, with palms, hanging lanterns, a crescent moon and lotus flowers",
+     look:{col:"Traditional ethnic wear", desc:"Women: lehengas, anarkalis or silk sarees. Men: kurta pyjamas, sherwanis or bandhgalas.", img:"/invite/yogi-utkarsha/wedding-looks.png", floor:1, alt:"Outfit idea: a red paisley-print lehenga with a long jacket and dupatta, beside a matching red paisley kurta with ivory churidar", w:["#9b1f33","#d4a63a","#e0b24a"], w2:["#d4a63a","#9b1f33","#9b1f33"], m:["#fbf3e6","#fbf3e6","#d4a63a",0,1], m2:["#fbf3e6","#fbf3e6","#9b1f33",0,1]}}
   ],
   photos: [
-    {src:"moment-1.webp", cap:"Where it all began"},
-    {src:"moment-2.webp", cap:"Family approved ♥"},
-    {src:"moment-3.webp", cap:"Partners in everything"}
+    {src:"/invite/yogi-utkarsha/moment-1.webp", cap:"Where it all began"},
+    {src:"/invite/yogi-utkarsha/moment-2.webp", cap:"Family approved ♥"},
+    {src:"/invite/yogi-utkarsha/moment-3.webp", cap:"Partners in everything"}
   ],
   bets: [
     {t:"The ring hunt", q:"A ring is hidden in a bowl of milk and rose petals. Who fishes it out first?", o:["Yogi","Utkarsha","It goes to three rounds"]},
@@ -1190,7 +1188,7 @@ const NOTES = `<svg class="ev-notes" viewBox="0 0 200 90" aria-hidden="true">
 const PETALS = (a, b) => `<div class="ev-petals" aria-hidden="true">${[[12,0,6],[30,2.2,7.5],[52,1,6.5],[70,3.4,7],[86,.6,8],[42,4.6,6.8]].map(([x, d, s], i) =>
   `<i style="left:${x}%;animation-delay:-${d}s;animation-duration:${s}s;background:${i % 2 ? a : b}"></i>`).join('')}</div>`;
 const photoArt = e => `<div class="ev-photo"${e.ratio ? ` style="aspect-ratio:${esc(e.ratio)}"` : ''}><img src="${esc(e.img)}" alt="${esc(e.alt || e.name)}" loading="lazy" style="object-position:${esc(e.pos || '50% 50%')}">
-  ${e.overlay === 'notes' ? NOTES : e.overlay === 'petals' ? PETALS('#f6b52e', '#ee8a24') : e.overlay === 'roses' ? PETALS('#c8102e', '#e0435a') : e.overlay !== 'rings' ? '' : `<div class="ev-rings" aria-hidden="true"><img src="engagement-rings.png" alt="" width="464" height="208">
+  ${e.overlay === 'notes' ? NOTES : e.overlay === 'petals' ? PETALS('#f6b52e', '#ee8a24') : e.overlay === 'roses' ? PETALS('#c8102e', '#e0435a') : e.overlay !== 'rings' ? '' : `<div class="ev-rings" aria-hidden="true"><img src="/invite/yogi-utkarsha/engagement-rings.png" alt="" width="464" height="208">
     <svg viewBox="0 0 140 64"><g fill="#fffdf2"><path class="tw" d="M74 4l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/><path class="tw" d="M10 18l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path class="tw" d="M130 30l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></g></svg></div>`}
   <svg class="ev-tear" viewBox="0 194 320 16" preserveAspectRatio="none" aria-hidden="true"><path d="${tornEdge(198)}" fill="#fdf3ef"/></svg></div>`;
 $('evList').innerHTML = W.events.map(e => `<article class="evc"><div class="tpaper">
