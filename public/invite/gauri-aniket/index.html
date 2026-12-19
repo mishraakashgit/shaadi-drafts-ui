@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Gauri weds Aniket | Wedding invitation</title>
+<meta name="description" content="Gauri &amp; Aniket's wedding invitation website, handcrafted by Shaadi Drafts.">
+<meta property="og:title" content="Gauri weds Aniket | Wedding invitation">
+<meta property="og:description" content="Join us from 19 to 21 February 2027. A wedding invitation website by Shaadi Drafts.">
+<meta property="og:image" content="https://www.shaadidrafts.com/invite/gauri-aniket/ga-share.jpg">
+<link rel="icon" href="/icon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html { color-scheme: light; background: #fff; }
+body { margin: 0; color: #fff; font-family: 'Tiro Devanagari Marathi', Georgia, serif; overflow-x: clip; }
+
+/* ---------- Tap to open: on the landing page, under the names; the page waits there until the first tap ---------- */
+html.shut { overflow: hidden; }
+html.shut #open { cursor: pointer; }
+#tap { display: inline-block; min-height: 44px; padding: 7px 24px 9px; border: 0; border-radius: 32px; background: rgba(255, 241, 216, .3); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); box-shadow: 0 0 0 1px rgba(255, 246, 228, .35), 0 4px 18px rgba(75, 36, 21, .12); color: #4b2415; font-family: 'Tiro Devanagari Marathi', Georgia, serif; line-height: 1.25; text-shadow: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#tap b { display: block; font: 400 max(19px, 2.4cqh)/1.35 'Yatra One', 'Tiro Devanagari Marathi', serif; }
+#tap span { display: block; font-size: max(15px, 1.8cqh); font-style: italic; letter-spacing: .02em; }
+#open #tap { margin-top: 1.4cqh; }
+@media (max-aspect-ratio: 9/16) { #open #tap { margin-top: 4.2cqh; } }   /* tall phones: down in the light part of the sky */
+/* short phones: the invitation line stops before the temple flag */
+@media (min-aspect-ratio: 9/16) and (max-width: 500px) { html #open .inv { font-size: min(14px, 3.75vw); } }
+/* a phone held sideways */
+@media (max-height: 480px) and (min-aspect-ratio: 9/10) {
+  html #open .shri, html #open .inv { font-size: 10px; white-space: nowrap; }
+  html #open .en { font-size: 14px; }
+  #open #tap { margin-top: 4px; padding: 3px 18px 5px; }
+  #tap b { font-size: 15px; }
+  #tap span { font-size: 12px; }
+  html #street .event p, html #street #wedding p, html #street .event.right p { font-size: 11px; margin-top: 0; }
+}
+#tap:focus-visible { outline: 2px solid #4b2415; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { #tap span { animation: breathe 2.6s ease-in-out infinite alternate; } }
+@keyframes breathe { from { opacity: 1; } to { opacity: .74; } }
+/* ---------- Opening ---------- */#open { height: 100vh; height: 100svh; overflow: hidden; background: #fff; }
+/* laptop side fill, hidden on phones and tablets (see below) */
+#open .side { position: absolute; inset: -60px; background: url(/invite/gauri-aniket/ga-ghat.webp) center / 100% 100%; filter: blur(34px); }
+#open .art { position: absolute; inset: 0; margin: auto; height: 100%; width: 100%; container-type: size; }
+#open .art::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(18, 66, 104, .62), rgba(18, 66, 104, .56) 30%, rgba(18, 66, 104, .42) 38%, rgba(18, 66, 104, 0) 54%), url(/invite/gauri-aniket/ga-ghat.webp) 60% 100% / cover; }
+/* phones and tablets: only the painting, edge to edge */
+#open .side { display: none; }
+@media (min-aspect-ratio: 9/16) { #open .art::before { background-size: auto, 100% 104%; } }
+@media (min-aspect-ratio: 7/10) { #open .art::before { background-size: auto, 100% 118%; } }
+/* laptops only: the tall painting stays whole in the middle */
+@media (min-aspect-ratio: 9/10) {
+  #open .side { display: block; }
+  #open .art { width: 62vh; -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+}
+#wash { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+#open .words { position: absolute; inset: 4cqh 8cqw auto; text-align: center; text-shadow: 0 1px 14px rgba(14, 50, 80, .45); }
+#open .words > * { margin: 0; }
+#open .shri { font-size: max(15px, 2.1cqh); }
+#open .words h1 { font: 400 min(19cqw, 9.6cqh)/1.15 'Yatra One', 'Tiro Devanagari Marathi', serif; margin-top: 1.9cqh; }
+#open h1 span { display: block; }
+#open h1 .and { font-size: .36em; line-height: 1; margin: -.2em 0 .22em; }
+#open .en { font-size: max(17px, 2.5cqh); font-style: italic; margin-top: .4cqh; }
+#open .inv { font-size: max(15px, 1.95cqh); line-height: 1.55; margin-top: .5cqh; }
+
+/* watercolour lettering: remove class "wc" from #open to go back to plain white */
+#open.wc .words { text-shadow: none; }
+#open.wc h1 { filter: url(#wc-big) drop-shadow(0 1px 7px rgba(14, 50, 80, .4)); }
+#open.wc .wcs { display: inline-block; padding: .2em .3em; margin: -.2em -.3em; filter: url(#wc-small) drop-shadow(0 1px 4px rgba(14, 50, 80, .5)); }
+
+/* the couple's boat: drifts in from the left, then rocks on the water */
+#open .boat { position: absolute; left: 4cqw; bottom: 3cqh; width: min(68cqw, 38cqh); aspect-ratio: 1042 / 795; }
+#open .boat img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 45% 85%; }
+#open .boat .shade { position: absolute; inset: 0; background: #143f4c; opacity: .5; filter: blur(5px); transform: translate(1%, 4.5%); -webkit-mask: url(/invite/gauri-aniket/ga-boat.webp) center / 100% 100%; mask: url(/invite/gauri-aniket/ga-boat.webp) center / 100% 100%; clip-path: inset(62% -10% -10% -10%); }
+#open .boat svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #f4ead2; stroke-linecap: round; }
+#open .boat path { stroke-width: 4; opacity: .5; }
+@media (prefers-reduced-motion: no-preference) {
+  #open .boat { transform: translateX(-85cqw); }
+  #open.go .boat { transform: none; transition: transform 8s cubic-bezier(.16, .6, .3, 1) 1.6s; }
+  #open .boat img { animation: rock 5.5s ease-in-out infinite alternate; }
+  #open .boat path { animation: ripple 4.5s ease-in-out infinite alternate; }
+  #open .boat path:nth-child(even) { animation-delay: -2.4s; }
+}
+@keyframes rock { from { transform: translateY(-.8%) rotate(-.9deg); } to { transform: translateY(.9%) rotate(.8deg); } }
+@keyframes ripple { from { transform: translateX(-9px); opacity: .25; } to { transform: translateX(9px); opacity: .6; } }
+
+/* words surface like wet ink settling */
+#open .ink { opacity: 0; filter: blur(9px); transform: translateY(8px); }
+#open.go .ink { opacity: 1; filter: none; transform: none; transition: opacity 1.3s ease var(--d), filter 1.5s ease var(--d), transform 1.5s ease var(--d); }
+@media (prefers-reduced-motion: reduce) {
+  #open .ink { opacity: 1; filter: none; transform: none; }
+}
+/* ---------- Street: rises over the river, then travels sideways with the scroll ---------- */
+#open { position: sticky; top: 0; }
+#open.away { visibility: hidden; }
+#open.enter { visibility: visible; z-index: 4; pointer-events: none; transform-origin: 43% 64%; will-change: transform, opacity; }   /* zooming in, over the street */
+#open.away * { animation-play-state: paused !important; }
+#street { position: relative; z-index: 1; height: 220svh; }
+#street .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --melt: 0px; -webkit-mask: linear-gradient(transparent, #000 var(--melt)); mask: linear-gradient(transparent, #000 var(--melt)); }
+#street .view { position: absolute; left: 0; top: 0; max-width: none; will-change: transform; }
+
+/* the couple's rickshaw: sizes are the picture's own pixels times --u */
+#street .rick { position: absolute; left: 0; width: calc(835 * var(--u)); height: calc(620 * var(--u)); will-change: transform; }
+#street .rick .body { position: absolute; inset: 0; width: 100%; height: 100%; }
+#street .rick .shadow { position: absolute; left: -2%; right: -2%; bottom: -4.5%; height: 13%; background: radial-gradient(closest-side, rgba(52, 32, 18, .6), rgba(52, 32, 18, .32) 55%, transparent); }
+#street .rick .wheel { position: absolute; left: calc((var(--x) - 15 - var(--rx)) * var(--u)); top: calc((var(--y) - 345 - var(--rx)) * var(--u)); width: calc(2 * var(--rx) * var(--u)); height: calc(2 * var(--rx) * var(--u)); transform: scaleY(var(--sy)); }
+#street .rick .wheel img { display: block; width: 100%; height: 100%; will-change: transform; }
+
+/* a door on the street that opens into an event: sizes are street-picture pixels times --k */
+#street .world { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+#street .pan { position: absolute; left: 0; top: 0; will-change: transform; }
+#street .door { position: absolute; left: calc(var(--x) * var(--k)); top: calc(var(--y) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); perspective: calc(190 * var(--k)); }
+#street .door i { position: absolute; inset: 0; background: #2a160c; }
+#street .door img { position: absolute; top: 0; height: 100%; width: calc(var(--leaf) * var(--k)); }
+#street .door .l { left: calc(var(--in, 0) * var(--k)); transform-origin: 0 50%; }
+#street .door .r { right: calc(var(--in, 0) * var(--k)); width: calc(var(--leafr, var(--leaf)) * var(--k)); transform-origin: 100% 50%; }
+/* the shrine: Ganpati stays in place while light fills it, then it opens */
+#street .door .idol { inset: 0; width: 100%; }
+#street .door .glow { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 48%, #fffbe6 0 18%, #ffdf8e 50%, #f4a83e); }
+#street .event { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: #f4e5ce; color: #7c2118; text-align: center; will-change: transform; }
+#street .event .side { display: none; position: absolute; inset: -60px; background: center / 100% 100%; filter: blur(34px); }
+#street .event .scene { position: absolute; bottom: 0; max-width: none; }
+#street .event.short .scene { -webkit-mask: linear-gradient(transparent, #000 26%); mask: linear-gradient(transparent, #000 26%); }
+#street .event.wide .side { display: block; }
+#street .event.wide .scene { -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+#street .event .told { position: absolute; inset: 11svh 6vw auto; }
+#street .event h2 { font: 400 min(13.5vw, 8.4svh)/1.2 'Yatra One', 'Tiro Devanagari Marathi', serif; margin: 0; filter: url(#wc-small); }
+#street .event p { margin: .5svh 0 0; font-size: max(17px, 2.5svh); line-height: 1.5; }
+#street .event .en { font-style: italic; }
+#street .event.wide .told { left: calc(50vw - var(--art) * .43); right: calc(50vw - var(--art) * .43); }
+#street #haldi { background: #f3dfc0; }
+#street #haldi .told { top: 16.5svh; }
+#street #wedding { background: #efdcc0; }
+#street #sangeet { background: #2b4470; color: #fdebc6; }
+#street #sangeet .told { top: 5.5svh; text-shadow: 0 1px 8px rgba(16, 24, 52, .75); }
+#street #wedding h2 { font-size: min(12.5vw, 6.9svh); }
+#street #wedding p { font-size: max(15.5px, 2.25svh); text-shadow: 0 0 5px #f6e6cc, 0 0 10px #f6e6cc, 0 0 16px #f6e6cc; }
+#street #wedding .told { top: 18.5svh; }
+#street .event.right { text-align: right; background: #efdcc0; }
+#street .event.right .told { top: 8svh; }   /* clear of the umbrella's tip */
+#street .event.right p { font-size: max(16px, 2.4svh); }
+
+/* ---------- Background song ---------- */
+#song-btn { position: fixed; z-index: 5; right: 14px; bottom: 16px; width: 46px; height: 46px; padding: 0; border: 1.5px solid #f3d9a0; border-radius: 50%; background: rgba(110, 28, 22, .86); color: #fdebc6; cursor: pointer; box-shadow: 0 2px 10px rgba(50, 20, 10, .35); -webkit-tap-highlight-color: transparent; }
+#song-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#song-btn svg { display: block; width: 24px; height: 24px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#song-btn[aria-pressed="true"] .off { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #song-btn[aria-pressed="true"] svg { animation: sway 1.8s ease-in-out infinite alternate; }
+}
+@keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+/* ---------- RSVP and "Get one for yourself": the ghat painting, blurred, under a light cream wash ---------- */
+#reply { position: relative; z-index: 2; margin-top: -30vh; margin-top: -30svh; color: #4a1a12; --soft: 0px; }
+#reply .back { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 var(--soft)); mask: linear-gradient(transparent, #000 var(--soft)); }
+#reply .back::before { content: ''; position: absolute; inset: -40px; background: url(/invite/gauri-aniket/ga-ghat.webp) 60% 100% / cover; filter: blur(6px); }
+#reply .back::after { content: ''; position: absolute; inset: 0; background: rgba(255, 243, 222, .52); }
+#reply .in { position: relative; width: min(100% - 32px, 560px); margin: 0 auto; padding: 11vh 0 112px; text-align: center; }
+#reply h2 { margin: 4px 0 0; font: 400 clamp(36px, 11vw, 54px)/1.25 'Yatra One', 'Tiro Devanagari Marathi', serif; color: #7c2118; }
+#reply .k { margin: 0; font-size: 20px; letter-spacing: .12em; }
+#reply .sub { margin: 2px 0 0; font-size: 22px; font-style: italic; }
+#reply .lead { margin: 14px auto 0; font-size: 18px; line-height: 1.55; text-wrap: balance; }
+#reply .by { display: inline-block; margin: 18px 0 26px; padding: 10px 24px; border-radius: 28px; background: #7c2118; color: #fff3dc; font-size: 17px; line-height: 1.45; text-wrap: balance; }
+#reply .card { padding: 28px 22px 30px; border: 1px solid #d9b777; border-radius: 18px; background: rgba(255, 251, 242, .95); box-shadow: 0 10px 34px rgba(75, 36, 21, .18); text-align: left; }
+#reply [hidden] { display: none; }
+#reply fieldset { min-width: 0; margin: 22px 0 0; padding: 0; border: 0; }
+#reply .l { display: block; float: none; width: 100%; margin: 22px 0 8px; padding: 0; font-size: 18px; line-height: 1.4; color: #7c2118; }
+#reply form > .l:first-child, #reply legend.l { margin-top: 0; }
+#reply .l i { font-size: 16px; color: #6a3a2b; }
+#reply input:not([type=radio], [type=checkbox]), #reply select, #reply textarea { display: block; width: 100%; min-height: 50px; padding: 11px 14px; border: 1px solid #b98f57; border-radius: 10px; background: #fff; color: #3b150e; font: 18px/1.45 'Tiro Devanagari Marathi', Georgia, serif; }
+#reply textarea { resize: vertical; }
+#reply ::placeholder { color: #7b5d50; opacity: 1; }
+#reply .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+#reply .chips label { position: relative; cursor: pointer; }
+#reply .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#reply .chips span { display: flex; align-items: center; gap: 7px; min-height: 46px; padding: 8px 17px; border: 1px solid #b98f57; border-radius: 24px; background: #fff; color: #4a1a12; font-size: 17px; line-height: 1.3; }
+#reply .chips span::before { content: '+'; width: 12px; text-align: center; }
+#reply .chips [type=radio] + span::before { content: '○'; }
+#reply .chips :checked + span { border-color: #7c2118; background: #7c2118; color: #fff3dc; }
+#reply .chips :checked + span::before { content: '✓'; }
+#reply :is(input, select, textarea):focus-visible, #reply .chips input:focus-visible + span, #reply :is(a, button):focus-visible { outline: 3px solid #c98a2e; outline-offset: 2px; }
+#reply .pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 28px; border: 0; border-radius: 30px; background: #7c2118; color: #fff3dc; font: 19px/1.3 'Tiro Devanagari Marathi', Georgia, serif; text-decoration: none; cursor: pointer; box-shadow: 0 6px 18px rgba(75, 36, 21, .28); }
+#reply .pill svg { flex: none; width: 21px; height: 21px; }
+#reply form .pill { display: flex; width: 100%; margin-top: 28px; }
+#reply .err { margin: 14px 0 0; color: #a3121f; font-size: 17px; text-align: center; }
+#reply .done { text-align: center; }
+#reply .done h3 { margin: 0 0 8px; font: 400 38px/1.3 'Yatra One', 'Tiro Devanagari Marathi', serif; color: #7c2118; }
+#reply .done p { margin: 0 0 18px; font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }
+#reply .change { display: block; min-height: 44px; margin: 12px auto 0; padding: 8px 14px; border: 0; background: none; color: #7c2118; font: italic 18px 'Tiro Devanagari Marathi', Georgia, serif; text-decoration: underline; cursor: pointer; }
+#reply .own { padding: 30px 20px 34px; text-align: center; }
+#reply .own p { max-width: 330px; margin: 0 auto 18px; font-size: 21px; font-style: italic; line-height: 1.45; text-wrap: balance; }
+/* ---------- "Scroll down" sign on the street, until the guest starts scrolling ---------- */
+#more { position: absolute; z-index: 3; left: 50%; bottom: max(76px, 10vh); bottom: max(76px, 10svh); transform: translateX(-50%); padding: 10px 26px 8px; border: 0; border-radius: 34px; background: rgba(255, 243, 222, .8); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); box-shadow: 0 0 0 1px rgba(255, 246, 228, .6), 0 4px 20px rgba(75, 36, 21, .25); color: #4b2415; font-family: 'Tiro Devanagari Marathi', Georgia, serif; line-height: 1.3; text-align: center; white-space: nowrap; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; -webkit-tap-highlight-color: transparent; }
+#more.on { opacity: 1; visibility: visible; transition: opacity .9s ease .3s, visibility 0s .3s; }
+#more b { display: block; font: 400 21px/1.35 'Yatra One', 'Tiro Devanagari Marathi', serif; }
+#more span { display: block; font-size: 17px; font-style: italic; }
+#more svg { display: block; width: 26px; height: 26px; margin: 2px auto 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#more:focus-visible { outline: 3px solid #7c2118; outline-offset: 2px; }
+@media (max-height: 480px) { #more { bottom: 14px; padding: 6px 22px 4px; } #more b { font-size: 18px; } #more span { font-size: 15px; } #more svg { width: 20px; height: 20px; margin-top: 0; } }
+@media (prefers-reduced-motion: no-preference) { #more svg { animation: nudge 1.5s ease-in-out infinite; } }
+@keyframes nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+/* the rickshaw rolling on through the RSVP */
+#reply { overflow-x: clip; }
+#reply .lane { --u: calc(min(56vw, 290px) / 835); position: relative; width: 100vw; height: calc(664 * var(--u)); margin: 0 0 22px calc(50% - 50vw); pointer-events: none; }
+#reply .lane.end { margin-top: 44px; margin-bottom: 30px; }
+/* guests now see the couple's faces; sized so the people match the street rickshaw */
+#reply .couple { position: absolute; left: 0; top: 0; width: calc(835 * .84 * var(--u)); aspect-ratio: 858 / 812; will-change: transform; }
+#reply .couple .all { position: absolute; inset: 0; width: 100%; height: 100%; }
+#reply .couple .ground { position: absolute; left: 4%; right: 0; bottom: -1%; height: 17%; background: radial-gradient(closest-side, rgba(52, 32, 18, .5), rgba(52, 32, 18, .25) 55%, transparent); transform: rotate(4deg); }
+#reply .couple .turn { position: absolute; left: var(--cx); top: var(--cy); width: var(--d); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(var(--tilt)) scaleX(var(--sx)); }
+#reply .couple .far { filter: brightness(.72) saturate(.5); }
+#reply .couple .turn img { display: block; width: 100%; height: 100%; will-change: transform; }
+#reply .couple { visibility: hidden; }
+
+@media (max-height: 480px) { #reply .lane { --u: calc(170px / 835); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- wet brush edges, colour pooled at the rim, thin and cloudy inside -->
+  <filter id="wc-big" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="1" seed="8" result="rough"/>
+    <feDisplacementMap in="SourceGraphic" in2="rough" scale="5" xChannelSelector="R" yChannelSelector="G" result="bent"/><feGaussianBlur in="bent" stdDeviation=".55" result="ink"/>
+    <feMorphology in="ink" operator="erode" radius="1.1" result="thin"/>
+    <feGaussianBlur in="thin" stdDeviation="1" result="inside"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="4" seed="3"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.4 0 0 0 -1.15" result="cloud"/>
+    <feComposite in="inside" in2="cloud" operator="in" result="water"/>
+    <feComposite in="ink" in2="water" operator="arithmetic" k2="1" k3="-.62"/>
+  </filter>
+  <filter id="wc-small" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="1" seed="5" result="rough"/>
+    <feDisplacementMap in="SourceGraphic" in2="rough" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="bent"/><feGaussianBlur in="bent" stdDeviation=".2" result="ink"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="11"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -1.1" result="cloud"/>
+    <feComposite in="ink" in2="cloud" operator="in" result="water"/>
+    <feComposite in="ink" in2="water" operator="arithmetic" k2="1" k3="-.3"/>
+  </filter>
+</svg>
+<main><section id="open" class="wc" aria-label="Opening">
+  <div class="side" aria-hidden="true"></div>
+  <div class="art">
+    <div class="words">
+      <p class="shri ink" style="--d:2s"><span class="wcs">॥ श्री गणेशाय नमः ॥</span></p>
+      <h1>
+        <span class="a ink" style="--d:2.5s">गौरी</span>
+        <span class="and ink" style="--d:3.1s">आणि</span>
+        <span class="b ink" style="--d:3.4s">अनिकेत</span>
+      </h1>
+      <p class="en ink" lang="en" style="--d:4.2s"><span class="wcs">Gauri weds Aniket</span></p>
+      <p class="inv ink" style="--d:4.9s"><span class="wcs">आमच्या विवाहसोहळ्याचे सप्रेम निमंत्रण</span></p>
+      <button id="tap" class="ink" type="button" style="--d:5.3s"><b lang="hi">निमंत्रण उघडा</b><span lang="en">Tap to open</span></button>
+    </div>
+    <div class="boat">
+      <div class="shade"></div>
+      <img src="/invite/gauri-aniket/ga-boat.webp" alt="Radha and Krishna sitting together in a boat decorated with marigolds">
+      <svg viewBox="0 0 1042 795" aria-hidden="true">
+        <path d="M60 800 Q180 826 330 806"/><path d="M300 830 Q430 838 560 800"/><path d="M560 778 Q680 752 780 694"/><path d="M800 720 Q890 668 940 606"/><path d="M-50 742 Q-10 764 50 768"/><path d="M640 806 Q740 790 830 748"/>
+      </svg>
+    </div>
+  </div>
+  <canvas id="wash" aria-hidden="true"></canvas>
+</section>
+<section id="street" aria-label="The old town street">
+  <div class="stage">
+    <article class="event" id="puja">
+      <div class="side" style="background-image:url(/invite/gauri-aniket/ga-puja.webp)"></div>
+      <img class="scene" src="/invite/gauri-aniket/ga-puja.webp" width="864" height="1152" alt="A brass kalash with a coconut and mango leaves behind seven small Matruka idols, marigolds and a puja thali">
+      <div class="told">
+        <h2>मातृका पूजन</h2>
+        <p class="en" lang="en">Matruka Pujan</p>
+        <p>शुक्रवार, १९ फेब्रुवारी २०२७</p>
+      </div>
+    </article>
+    <article class="event" id="haldi">
+      <div class="side" style="background-image:url(/invite/gauri-aniket/ga-haldi.webp)"></div>
+      <img class="scene" src="/invite/gauri-aniket/ga-haldi.webp" width="756" height="1344" alt="The bride and groom laughing in two brass tubs of marigolds while family apply haldi and throw petals beside the river">
+      <div class="told">
+        <h2>हळदी</h2>
+        <p class="en" lang="en">Haldi</p>
+        <p>शनिवार, २० फेब्रुवारी २०२७<br>सकाळी १० वाजता</p>
+      </div>
+    </article>
+    <article class="event" id="sangeet">
+      <div class="side" style="background-image:url(/invite/gauri-aniket/ga-sangeet.webp)"></div>
+      <img class="scene" src="/invite/gauri-aniket/ga-sangeet.webp" width="756" height="1344" alt="The bride and groom dancing in a lamp-lit courtyard at night while musicians play and family clap">
+      <div class="told">
+        <h2>संगीत</h2>
+        <p class="en" lang="en">Sangeet</p>
+        <p>शनिवार, २० फेब्रुवारी २०२७<br>सायंकाळी ७ वाजता</p>
+      </div>
+    </article>
+    <article class="event right" id="baraat">
+      <div class="side" style="background-image:url(/invite/gauri-aniket/ga-baraat.webp)"></div>
+      <img class="scene" src="/invite/gauri-aniket/ga-baraat.webp" width="864" height="1152" alt="The groom riding a decorated white horse under a red umbrella, with drummers and trumpeters walking beside the river">
+      <div class="told">
+        <h2 lang="hi">वरयात्रा</h2>
+        <p class="en" lang="en">Baraat</p>
+        <p>रविवार, २१ फेब्रुवारी २०२७<br>सायंकाळी ५ वाजता</p>
+      </div>
+    </article>
+    <article class="event" id="wedding">
+      <div class="side" style="background-image:url(/invite/gauri-aniket/ga-wedding.webp)"></div>
+      <img class="scene" src="/invite/gauri-aniket/ga-wedding.webp" width="864" height="1152" alt="The bride and groom joining hands before the sacred fire as the priest reads, under a carved pavilion by the river">
+      <div class="told">
+        <h2>शुभविवाह</h2>
+        <p class="en" lang="en">The Wedding</p>
+        <p>रविवार, २१ फेब्रुवारी २०२७<br>गोरज मुहूर्त, सायंकाळी ६:४५</p>
+      </div>
+    </article>
+    <div class="world">
+    <div class="pan">
+      <div class="door" style="--x:519;--y:826;--w:71;--h:142;--leaf:29.5;--in:1"><i></i><img class="l" src="/invite/gauri-aniket/ga-door-l.webp" alt=""><img class="r" src="/invite/gauri-aniket/ga-door-r.webp" alt=""></div>
+      <div class="door" style="--x:779;--y:549.5;--w:46;--h:69.7;--leaf:15.3;--leafr:12.2"><i></i><img class="l" src="/invite/gauri-aniket/ga-teal-l.webp" alt=""><img class="r" src="/invite/gauri-aniket/ga-teal-r.webp" alt=""></div>
+      <div class="door" style="--x:917;--y:549.5;--w:45.5;--h:69.7;--leaf:13;--leafr:14.2"><i></i><img class="l" src="/invite/gauri-aniket/ga-teal2-l.webp" alt=""><img class="r" src="/invite/gauri-aniket/ga-teal2-r.webp" alt=""></div>
+      <div class="door" style="--x:1145.5;--y:571;--w:45.5;--h:79;--leaf:22.75"><i></i><img class="l" src="/invite/gauri-aniket/ga-shutter-l.webp" alt=""><img class="r" src="/invite/gauri-aniket/ga-shutter-r.webp" alt=""></div>
+      <div class="door" style="--x:1367;--y:826;--w:67;--h:88"><img class="idol" src="/invite/gauri-aniket/ga-ganpati.webp" alt=""><b class="glow"></b></div>
+      <img class="view" src="/invite/gauri-aniket/ga-street-open5.webp" width="1697" height="1152" alt="A watercolour of one long temple-town street with carved balconies, marigold garlands, a sweet maker, a cow, flower and pot sellers, a saree shop and a small Ganpati shrine">
+    </div>
+    <div class="rick">
+      <div class="shadow"></div>
+      <div class="wheel" style="--x:142;--y:839;--rx:83;--sy:1.05"><img src="/invite/gauri-aniket/ga-wheel.webp" alt=""></div>
+      <img class="body" src="/invite/gauri-aniket/ga-rickshaw.webp" alt="The bride and groom riding in a painted cycle rickshaw">
+      <div class="wheel" style="--x:131;--y:840.5;--rx:111;--sy:1.077"><img src="/invite/gauri-aniket/ga-wheel.webp" alt=""></div>
+      <div class="wheel front" style="--x:741.8;--y:835.5;--rx:103.6;--sy:1.079"><img src="/invite/gauri-aniket/ga-wheel.webp" alt=""></div>
+    </div>
+    </div>
+    <button id="more" type="button"><b lang="hi">खाली स्क्रोल करा</b><span lang="en">Scroll down to continue</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button>
+  </div>
+</section>
+<section id="reply" aria-labelledby="reply-h">
+  <div class="back" aria-hidden="true"></div>
+  <div class="in">
+    <div class="lane" aria-hidden="true"><div class="couple"><div class="ground"></div><div class="turn far" style="--cx:41.958%;--cy:75.123%;--d:16.294%;--sx:0.9256;--tilt:0deg"><img src="/invite/gauri-aniket/ga-rick2-rim.webp" alt=""></div><img class="all" src="/invite/gauri-aniket/ga-rick2-back.webp" alt=""><div class="turn" style="--cx:10.233%;--cy:74.163%;--d:29.2%;--sx:0.6375;--tilt:-4.6deg"><img src="/invite/gauri-aniket/ga-rick2-rim.webp" alt=""></div><div class="turn" style="--cx:85.175%;--cy:81.059%;--d:31.95%;--sx:0.7779;--tilt:-6.5deg"><img src="/invite/gauri-aniket/ga-rick2-rim.webp" alt=""></div><img class="all" src="/invite/gauri-aniket/ga-rick2.webp" alt=""></div></div>
+    <p class="k" lang="en">RSVP</p>
+    <h2 id="reply-h">आपण येणार ना?</h2>
+    <p class="sub" lang="en">Will you join us?</p>
+    <p class="lead" lang="en">It would mean the world to celebrate with you. One reply for your whole family, please.</p>
+    <p class="by">कृपया ५ फेब्रुवारी २०२७ पर्यंत कळवा<br><span lang="en">Kindly reply by 5 February 2027</span></p>
+
+    <form class="card" id="rs" novalidate>
+      <label class="l" for="rs-name">आपले नाव <i lang="en">Your name</i></label>
+      <input id="rs-name" name="guest" autocomplete="name" placeholder="First and last name" required>
+      <label class="l" for="rs-phone">फोन नंबर <i lang="en">Phone (optional)</i></label>
+      <input id="rs-phone" name="phone" type="tel" autocomplete="tel" placeholder="So we can reach you">
+      <fieldset>
+        <legend class="l">आपण येणार का? <i lang="en">Will you attend?</i></legend>
+        <div class="chips">
+          <label><input type="radio" name="att" value="yes" checked><span>हो, नक्की · Yes</span></label>
+          <label><input type="radio" name="att" value="no"><span>जमणार नाही · No</span></label>
+        </div>
+      </fieldset>
+      <div id="rs-yes">
+        <label class="l" for="rs-count">किती जण? <i lang="en">How many of you?</i></label>
+        <select id="rs-count" name="count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+        <fieldset>
+          <legend class="l">कोणते सोहळे? <i lang="en">Which functions?</i></legend>
+          <div class="chips">
+            <label><input type="checkbox" name="ev" value="Matruka Pujan" checked><span>पूजन · Pujan</span></label>
+            <label><input type="checkbox" name="ev" value="Haldi" checked><span>हळदी · Haldi</span></label>
+            <label><input type="checkbox" name="ev" value="Sangeet" checked><span>संगीत · Sangeet</span></label>
+            <label><input type="checkbox" name="ev" value="Baraat" checked><span>वरयात्रा · Baraat</span></label>
+            <label><input type="checkbox" name="ev" value="Wedding" checked><span>शुभविवाह · Wedding</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <label class="l" for="rs-note">दोघांसाठी दोन शब्द <i lang="en">A note for the couple (optional)</i></label>
+      <textarea id="rs-note" name="note" rows="3" placeholder="Wishes, food preferences, anything at all"></textarea>
+      <p class="err" id="rs-err" role="alert" hidden></p>
+      <button class="pill" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span lang="en">Send on WhatsApp</span></button>
+    </form>
+
+    <div class="card done" id="rs-done" tabindex="-1" hidden>
+      <h3 lang="hi">धन्यवाद!</h3>
+      <p id="rs-said" lang="en"></p>
+      <p lang="en">WhatsApp should open with your reply ready. Just press send there. If it did not open, tap below.</p>
+      <a class="pill" id="rs-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span lang="en">Open WhatsApp</span></a>
+      <button class="change" id="rs-again" type="button" lang="en">Change my reply</button>
+    </div>
+
+    <div class="lane end" aria-hidden="true"><div class="couple"><div class="ground"></div><div class="turn far" style="--cx:41.958%;--cy:75.123%;--d:16.294%;--sx:0.9256;--tilt:0deg"><img src="/invite/gauri-aniket/ga-rick2-rim.webp" alt=""></div><img class="all" src="/invite/gauri-aniket/ga-rick2-back.webp" alt=""><div class="turn" style="--cx:10.233%;--cy:74.163%;--d:29.2%;--sx:0.6375;--tilt:-4.6deg"><img src="/invite/gauri-aniket/ga-rick2-rim.webp" alt=""></div><div class="turn" style="--cx:85.175%;--cy:81.059%;--d:31.95%;--sx:0.7779;--tilt:-6.5deg"><img src="/invite/gauri-aniket/ga-rick2-rim.webp" alt=""></div><img class="all" src="/invite/gauri-aniket/ga-rick2.webp" alt=""></div></div>
+    <footer class="card own" lang="en">
+      <p>Loved this invitation? Get one made for your celebration.</p>
+      <a class="pill" id="get-one" href="https://wa.me/918329049746" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span>Get one for yourself</span><span aria-hidden="true">→</span></a>
+    </footer>
+  </div>
+</section>
+</main>
+<audio id="song" src="/invite/gauri-aniket/ga-song-loud.mp3" loop preload="auto"></audio>
+<button id="song-btn" type="button" aria-pressed="false" aria-label="Background music">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2.5V15.500"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="15.500" r="2.500"/><path class="off" d="M3 3l18 18"/></svg>
+</button>
+<script>
+{
+  /* The white paper dissolves from a few wet spots, with ragged watercolour edges. */
+  const sec = document.getElementById('open'), cv = document.getElementById('wash');
+  const DUR = 3600;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const makeNoise = (w, h, cell) => {
+    const gw = Math.ceil(w / cell) + 2, gh = Math.ceil(h / cell) + 2;
+    const g = Float32Array.from({ length: gw * gh }, Math.random);
+    return (x, y) => {
+      const X = x / cell, Y = y / cell, i = X | 0, j = Y | 0;
+      let u = X - i, v = Y - j;
+      u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+      const a = g[j * gw + i], b = g[j * gw + i + 1], c = g[(j + 1) * gw + i], d = g[(j + 1) * gw + i + 1];
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    };
+  };
+
+  const play = () => {
+    const W = cv.width = 220, H = cv.height = Math.max(120, Math.round(220 * sec.clientHeight / sec.clientWidth));
+    const x = cv.getContext('2d'), img = x.createImageData(W, H), px = img.data.fill(255);
+    const big = makeNoise(W, H, 34), mid = makeNoise(W, H, 11), fine = makeNoise(W, H, 4);
+    // wet spots: x, y, and how late each one starts
+    const spots = [[.5, .3, 0], [.12, .74, .16], [.8, .64, .1], [.45, .95, .3]];
+    const at = new Float32Array(W * H), R = Math.hypot(W, H) * .62;
+    let top = 0;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      let m = 9;
+      for (const [sx, sy, late] of spots) m = Math.min(m, late + Math.hypot(i - sx * W, j - sy * H) / R);
+      m += big(i, j) * .3 + mid(i, j) * .13 + fine(i, j) * .05;
+      at[j * W + i] = m;
+      if (m > top) top = m;
+    }
+    const soft = .13;
+    let t0;
+    const frame = now => {
+      t0 ??= now;
+      const p = Math.min(1, (now - t0) / DUR), front = (1 - (1 - p) ** 1.7) * (top + soft);
+      for (let k = 0; k < at.length; k++) {
+        const a = Math.min(1, Math.max(0, (at[k] - front) / soft + 1));
+        px[k * 4 + 3] = a * a * 255;
+      }
+      x.putImageData(img, 0, 0);
+      p < 1 ? requestAnimationFrame(frame) : cv.remove();
+    };
+    requestAnimationFrame(frame);
+    sec.classList.add('go');
+  };
+
+  // The page waits on the landing painting until the first tap (which also lets the browser play the song later).
+  // A remembered scroll position, from a refresh or an earlier visit, must not carry guests past it.
+  const root = document.documentElement, tap = document.getElementById('tap');
+  root.classList.add('shut');
+  try { history.scrollRestoration = 'manual'; } catch {}
+  const toTop = () => { if (scrollY) scrollTo({ top: 0, behavior: 'instant' }); };
+  toTop();
+  addEventListener('scroll', toTop);
+  /* Opening: the view drifts softly into the painted town while it melts into the street, which waits right behind it. */
+  const enter = () => {
+    const words = sec.querySelector('.words'), ZOOM = 2600;
+    sec.style.width = sec.clientWidth + 'px';       // nothing shifts when a laptop's scrollbar comes back
+    sec.classList.add('enter');
+    removeEventListener('scroll', toTop);
+    root.classList.remove('shut');
+    scrollTo({ top: sec.clientHeight, behavior: 'instant' });
+    const runs = [
+      words.animate({ opacity: [1, 0] }, { duration: 800, easing: 'ease-in-out', fill: 'forwards' }),
+      sec.animate({ opacity: [1, 0] }, { delay: ZOOM * .34, duration: ZOOM * .66, easing: 'cubic-bezier(.45, 0, .4, 1)', fill: 'both' }),
+    ];
+    if (!still) runs.push(sec.animate({ transform: ['scale(1)', 'scale(1.5)'] }, { duration: ZOOM, easing: 'cubic-bezier(.5, 0, .5, 1)', fill: 'both' }));
+    Promise.allSettled(runs.map(a => a.finished)).then(() => {
+      sec.classList.remove('enter');
+      sec.style.width = '';
+      runs.forEach(a => a.cancel());
+    });
+  };
+  sec.addEventListener('click', e => {
+    if (!sec.classList.contains('enter') && (root.classList.contains('shut') || tap.contains(e.target))) enter();
+  });
+  if (still) cv.remove();  else {
+    // keep the paper white until the painting is ready
+    const x = cv.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+    const pic = new Image();
+    pic.src = '/invite/gauri-aniket/ga-ghat.webp';
+    const ready = Promise.all([pic.decode().catch(() => {}), document.fonts.load('40px "Yatra One"', 'गौरी').catch(() => {})]);
+    const loaded = Promise.race([ready, new Promise(r => setTimeout(r, 6000))]);
+    loaded.then(play);
+  }
+}
+</script>
+<script>
+{
+  /* One long street. The couple's rickshaw rides along it and the view travels sideways with them. */
+  const RICK = .365;     // rickshaw size beside the people on the street
+  const LONG = 1697, TALL = 1152;   // the street picture
+  const ROAD = 1124;     // where its wheels touch the road, in street-picture pixels
+  const open = document.getElementById('open'), street = document.getElementById('street');
+  const stage = street.querySelector('.stage'), pic = stage.querySelector('.view'), rick = stage.querySelector('.rick');
+  const world = stage.querySelector('.world'), pan = stage.querySelector('.pan');
+  const doors = pan.querySelectorAll('.door'), reply = document.getElementById('reply');
+  /* The openings, in the order guests reach them. x, y, w, h: middle and size of the opening in street pixels.
+     before: the rickshaw's front wheel halts here; after: it has rolled past this point; without either the view halts with the opening in the middle.
+     focus: the part of the event painting kept in the middle of narrow screens. base: lowest part that must stay visible. text: where the words are centred, if not in the middle. row: width that must stay visible. */
+  const STOPS = [
+    { id: 'puja', x: 554, y: 898, w: 70, h: 140, before: 505, focus: 432, row: 700 },
+    { id: 'haldi', x: 802, y: 584.3, w: 46, h: 69, focus: 378, base: 1165 },
+    { id: 'sangeet', x: 939.75, y: 584.3, w: 45.5, h: 69, focus: 378, base: 1200 },
+    { id: 'baraat', x: 1168.25, y: 610.5, w: 45, h: 78, focus: 400 },
+    { id: 'wedding', x: 1400.6, y: 870, w: 63, h: 85, after: 1300, focus: 455, text: 480 },
+  ].map((o, i) => {
+    const el = document.getElementById(o.id), d = doors[i];
+    return { ...o, el, told: el.querySelector('.told'), art: el.querySelector('.scene'), l: d.querySelector('.l'), r: d.querySelector('.r'), dark: d.querySelector('i'), idol: d.querySelector('.idol'), glow: d.querySelector('.glow'), aw: +el.querySelector('.scene').getAttribute('width'), ah: +el.querySelector('.scene').getAttribute('height'), halt: 0, zoom: 1 };
+  });  const wheels = [...rick.querySelectorAll('.wheel img')];
+  let k = 1, vw = 1, vh = 1, panX = 0, panY = 0, down = 0, ride = 1, rw = 0, ry = 0, into = 1, hold = 1, back = 1, queued = false;
+  const clamp = n => Math.min(1, Math.max(0, n));
+  const ease = n => n * n * (3 - 2 * n);
+
+  // where the view and the rickshaw are at point r of the ride: quick in, unhurried along the street, quick out
+  const place = r => {
+    const h = r - .5;
+    return { camX: panX * ease(clamp((r - .1) / .78)), x: -rw * 1.04 + (vw + rw * 1.08) * (.5 + h * .4 + h * h * h * 2.4) };
+  };
+
+  // where each part of the journey begins and ends, in scroll distance: used to keep guests in place when the phone is turned
+  let was = -1, marks = null, replyH = 1;
+  const measure = () => {
+    const list = [0, down, down + vh * .15];
+    let y = list[2], h = 0;
+    for (const o of STOPS) {
+      list.push(y += (o.halt - h) * ride, y += into, y += hold, y += back);
+      h = o.halt;
+    }
+    list.push(y + (1 - h) * ride, street.offsetHeight);
+    replyH = reply.offsetHeight;
+    return list;
+  };
+  const same = (y, from, fromReply, to) => {
+    if (y < 2) return 0;
+    const last = from.length - 1;
+    if (y >= from[last]) return to[last] + (y - from[last]) / fromReply * replyH;
+    let i = 0;
+    while (y >= from[i + 1]) i++;
+    return to[i] + (y - from[i]) / (from[i + 1] - from[i]) * (to[i + 1] - to[i]);
+  };
+
+  const draw = () => {
+    queued = false;
+    const top = street.getBoundingClientRect().top, y = Math.max(0, -top);
+    if (stage.clientWidth === vw) was = -top;
+    const fall = down ? clamp(y / down) : 1;              // wide screens first come down from the rooftops
+    // then the ride, which waits at each opening while the view goes in and comes back out
+    let go = y - down - vh * .15, now = null, z = 0;
+    for (const o of STOPS) {
+      const stay = go - o.halt * ride;
+      if (stay <= 0) break;
+      if (stay < into + hold + back) {
+        now = o; go = o.halt * ride;
+        z = stay < into ? stay / into : stay < into + hold ? 1 : 1 - (stay - into - hold) / back;
+        break;
+      }
+      go -= into + hold + back;
+    }
+    const r = clamp(go / ride);
+    // tell the song when the first function begins to open, and when guests are back at the opening
+    const on = y - down - vh * .15 > STOPS[0].halt * ride || (!!window.functionsOn && top <= 0);
+    if (on !== !!window.functionsOn) { window.functionsOn = on; dispatchEvent(new Event('functions')); }
+    const { camX, x } = place(r), camY = panY * fall;
+    pan.style.transform = `translate3d(${-camX}px, ${-camY}px, 0)`;
+
+    const rolled = x + camX;
+    rick.style.transform = `translate3d(${x}px, ${ry - camY + Math.sin(rolled / 23) * .7}px, 0)`;
+    rick.style.visibility = r > 0 && r < 1 ? 'visible' : 'hidden';
+    wheels.forEach((w, i) => { w.style.transform = `rotate(${rolled / ([87, 119, 111.8][i] * RICK * k)}rad)`; });
+
+    // the doors swing in, the view goes through, the wall dissolves, the words appear
+    let shift = 'none', wall = 1;
+    for (const o of STOPS) {
+      const q = o === now ? z : 0, swing = ease(clamp(q / .38));
+      if (o.idol) {
+        o.glow.style.opacity = ease(clamp(q / .24)) * (1 - ease(clamp((q - .3) / .26)));
+        o.idol.style.opacity = 1 - ease(clamp((q - .18) / .12));
+      } else {
+      o.l.style.transform = `rotateY(${swing * 82}deg)`;
+      o.r.style.transform = `rotateY(${-swing * 82}deg)`;
+      o.l.style.filter = o.r.style.filter = swing ? `brightness(${1 - swing * .45})` : 'none';
+      o.dark.style.opacity = 1 - swing;
+      }
+      o.el.style.visibility = q ? 'visible' : 'hidden';
+      if (!q) continue;
+      const e = ease(clamp((q - .16) / .7)), s = o.zoom ** e;
+      const px = o.x * k - camX, py = o.y * k - camY, f = o.zoom > 1 ? (1 - 1 / s) / (1 - 1 / o.zoom) : 0;
+      const cx = px + (vw / 2 - px) * f, cy = py + (vh / 2 - py) * f;
+      shift = `translate3d(${cx - px * s}px, ${cy - py * s}px, 0) scale(${s})`;
+      wall = 1 - ease(clamp((e - .72) / .28));
+      // the painting grows to the full screen behind the wall, before the wall dissolves
+      const full = ease(clamp((e - .4) / .32)), fit0 = Math.min(1, Math.max(o.w * k * s / vw, o.h * k * s / vh) * 1.04);
+      const c = fit0 + (1 - fit0) * full;
+      o.el.style.transform = `translate3d(${(cx - vw / 2) * (1 - full)}px, ${(cy - vh / 2) * (1 - full)}px, 0) scale(${c})`;
+      o.told.style.opacity = ease(clamp((q - .82) / .18));
+    }
+    world.style.transform = shift;
+    world.style.opacity = wall;
+    world.style.visibility = wall ? 'visible' : 'hidden';
+    if (!wall) rick.style.visibility = 'hidden';
+    // the top edge is soft while it covers the river, and full once it has arrived
+    stage.style.setProperty('--melt', Math.min(vh * .28, Math.max(0, top) * .8) + 'px');
+    open.classList.toggle('away', top <= 0);
+    // the RSVP rises softly over the end of the street
+    const far = reply.getBoundingClientRect().top;
+    if (far < vh) reply.style.setProperty('--soft', Math.min(vh * .11, Math.max(0, far) * .8) + 'px');
+  };
+  const fit = () => {
+    const turned = marks && vw !== stage.clientWidth && was > -2 && !open.classList.contains('enter'), stood = Math.max(0, was), from = marks, fromReply = replyH;
+    vw = stage.clientWidth;
+    vh = stage.clientHeight;
+    k = Math.max(vh / TALL, vw / 1100);
+    pic.style.width = LONG * k + 'px';
+    pic.style.height = TALL * k + 'px';
+    panX = LONG * k - vw;
+    panY = TALL * k - vh;
+    rick.style.setProperty('--u', RICK * k + 'px');
+    rw = 835 * RICK * k;
+    ry = (ROAD - 616 * RICK) * k;
+    down = panY > 1 ? panY * 1.1 : 0;
+    ride = vh * 1.2 + panX * 1.8;
+    pan.style.setProperty('--k', k + 'px');
+
+    into = vh * 1.5; hold = vh * .7; back = vh * 1.1;
+    const wide = vw / vh >= .9;
+    for (const o of STOPS) {
+      let lo = 0, hi = 1;
+      const early = p => o.before ? p.x + p.camX + rw < o.before * k : o.after ? p.x + p.camX < o.after * k : p.camX < Math.min(o.x * k - vw / 2, panX * .95);
+      for (let i = 0; i < 30; i++) { o.halt = (lo + hi) / 2; early(place(o.halt)) ? lo = o.halt : hi = o.halt; }
+      const tall = vh / (o.h * k);
+      o.zoom = Math.min(Math.max(vw / (o.w * k), tall), tall * 1.5);
+
+      // the event painting: edge to edge on phones and tablets, whole and centred on laptops
+      let q = wide ? vh / o.ah : Math.max(vw / o.aw, vh / o.ah);
+      if (!wide && o.row) q = Math.min(q, vw / o.row);
+      const w = o.aw * q, h = o.ah * q;
+      o.art.style.width = w + 'px'; o.art.style.height = h + 'px';
+      o.art.style.bottom = o.base ? -Math.min(Math.max(0, h - vh), (o.ah - o.base) * q) + 'px' : 0;
+      o.el.style.setProperty('--art', w + 'px');
+      o.art.style.left = (wide ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, vw / 2 - o.focus * q))) + 'px';
+      if (o.text) o.told.style.transform = `translateX(${parseFloat(o.art.style.left) + o.text * q - vw / 2}px)`;
+      o.el.classList.toggle('wide', wide);
+      o.el.classList.toggle('short', h < vh - 1);
+    }    street.style.height = vh + down + vh * .6 + ride + (into + hold + back) * STOPS.length + 'px';
+    marks = measure();
+    if (turned) scrollTo({ top: street.getBoundingClientRect().top + scrollY + same(stood, from, fromReply, marks), behavior: 'instant' });
+    draw();
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+  new ResizeObserver(fit).observe(stage);
+  fit();
+}
+</script>
+<script>
+{
+  /* The opening is silent. The song comes in, at full volume, as the first function opens, and stops if
+     guests go back up to the opening. Browsers allow sound only after a tap, so an earlier tap readies it
+     silently; with no tap yet, the next one starts it. The button turns it off and on. */
+  const song = document.getElementById('song'), btn = document.getElementById('song-btn');
+  const TAPS = ['touchend', 'click', 'keydown'];
+  let wanted = true, ready = false;
+  song.volume = 1;
+  const show = () => btn.setAttribute('aria-pressed', String(!song.paused && !song.muted));
+  const start = () => { song.muted = false; show(); song.play().then(() => { ready = true; }).catch(() => {}); };
+  const getReady = () => {
+    song.muted = true;
+    song.play().then(() => {
+      if (!song.muted) return;          // the song itself has started meanwhile
+      ready = true;
+      song.pause(); song.currentTime = 0; song.muted = false;
+    }).catch(() => {});
+  };
+  TAPS.forEach(n => addEventListener(n, e => {
+    if (!wanted || btn.contains(e.target) || (!song.paused && !song.muted)) return;
+    if (window.functionsOn) start(); else if (!ready) getReady();
+  }));
+  addEventListener('functions', () => {
+    if (!window.functionsOn) song.pause();
+    else if (wanted && (song.paused || song.muted)) { song.currentTime = 0; start(); }
+  });
+  btn.addEventListener('click', () => { wanted = song.paused || song.muted; wanted ? start() : song.pause(); });
+  song.addEventListener('play', show);
+  song.addEventListener('pause', show);
+  let resume = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { resume = !song.paused; song.pause(); }
+    else if (resume && wanted) start();
+  });
+  if (window.functionsOn) start();   // the page was reopened part-way down
+}
+</script>
+<script>
+{
+  /* RSVP: the reply opens in WhatsApp, ready to send, and is remembered on the guest's own device. */
+  const RSVP_WA = '918329049746';    // who receives the replies: country code and number, no +  (stand-in until the family's number is known)
+  const MAKER_WA = '918329049746';   // "Get one for yourself"
+  const $ = id => document.getElementById(id), form = $('rs'), done = $('rs-done'), err = $('rs-err'), KEY = 'ga-rsvp';
+  const link = (number, text) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  $('get-one').href = link(MAKER_WA, "Hi! I just saw Gauri & Aniket's wedding invitation website and loved it. I'd like one made for my celebration too. Could you share the details and pricing?");
+
+  const read = () => ({ guest: form.guest.value.trim(), phone: form.phone.value.trim(), att: form.att.value, count: form.count.value, ev: [...form.querySelectorAll('[name=ev]:checked')].map(e => e.value), note: form.note.value.trim() });
+  const keep = sent => { try { localStorage.setItem(KEY, JSON.stringify({ ...read(), sent })); } catch {} };
+  const sync = () => { $('rs-yes').hidden = form.att.value === 'no'; };
+  const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];
+  const show = r => {
+    $('rs-said').textContent = r.att === 'yes'
+      ? `We can't wait to see you, ${r.guest}! We have ${r.count === '1' ? 'you' : 'all ' + r.count + ' of you'} down for the ${list(r.ev)}.`.replace('all 2', 'both')
+      : `We'll miss you, ${r.guest}, and we are grateful for your blessings from afar.`;
+    $('rs-wa').href = link(RSVP_WA, [`RSVP for Gauri & Aniket`, `Name: ${r.guest}`, r.phone && `Phone: ${r.phone}`,
+      r.att === 'yes' ? `Attending: Yes, ${r.count} ${r.count === '1' ? 'person' : 'people'}` : 'Attending: Sadly, no',
+      r.att === 'yes' && `Functions: ${r.ev.join(', ')}`, r.note && `Note: ${r.note}`].filter(Boolean).join('\n'));
+    form.hidden = true; done.hidden = false;
+  };
+  try {
+    const r = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (r) {
+      form.guest.value = r.guest || ''; form.phone.value = r.phone || ''; form.note.value = r.note || '';
+      form.att.value = r.att === 'no' ? 'no' : 'yes'; form.count.value = r.count || '1';
+      form.querySelectorAll('[name=ev]').forEach(e => { e.checked = r.ev.includes(e.value); });
+      if (r.sent) show(read());
+    }
+  } catch {}
+  sync();
+  form.addEventListener('input', () => { err.hidden = true; sync(); keep(false); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const r = read(), say = (text, field) => { err.textContent = text; err.hidden = false; field.focus(); };
+    if (!r.guest) return say('कृपया आपले नाव लिहा. Please add your name.', form.guest);
+    if (r.att === 'yes' && !r.ev.length) return say('कृपया किमान एक सोहळा निवडा. Please choose at least one function.', form.querySelector('[name=ev]'));
+    keep(true); show(r);
+    done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' });
+    $('rs-wa').click();
+  });
+  $('rs-again').addEventListener('click', () => { done.hidden = true; form.hidden = false; keep(false); form.guest.focus(); });
+}
+</script>
+<script>
+{
+  /* The "Scroll down" sign: there when guests arrive on the street, gone once they scroll, back if they return to the start. */
+  const more = document.getElementById('more'), open = document.getElementById('open'), street = document.getElementById('street');
+  const look = () => {
+    const top = street.getBoundingClientRect().top;
+    more.classList.toggle('on', top < 2 && top > -innerHeight * .1 && !open.classList.contains('enter'));
+  };
+  addEventListener('scroll', look, { passive: true });
+  addEventListener('resize', look);
+  new MutationObserver(look).observe(open, { attributes: true, attributeFilter: ['class'] });
+  more.addEventListener('click', () => scrollBy({ top: innerHeight * .9, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  look();
+}
+</script>
+<script>
+{
+  /* The rickshaw rides on through the RSVP: across the top as it arrives, and again between the form and the end. It moves only as the guest scrolls. */
+  const wheelSize = [69.9, 125, 137];   // far, rear and front wheel, in the picture's own pixels
+  const lanes = [...document.querySelectorAll('#reply .lane')].map(el => ({ el, rick: el.querySelector('.couple'), wheels: [...el.querySelectorAll('.turn img')] }));
+  let queued = false;
+  const roll = () => {
+    queued = false;
+    const vh = innerHeight;
+    for (const { el, rick, wheels } of lanes) {
+      const r = el.getBoundingClientRect(), p = (vh - r.top) / (vh + r.height);
+      rick.style.visibility = p > 0 && p < 1 ? 'visible' : 'hidden';
+      if (p <= 0 || p >= 1) continue;
+      const rw = rick.offsetWidth, h = p - .5;   // quick in, unhurried across the middle, quick out
+      const x = -rw * 1.04 + (r.width + rw * 1.08) * (.5 + h * .4 + h * h * h * 2.4);
+      rick.style.transform = `translate3d(${x}px, ${Math.sin(x / 23) * .7}px, 0)`;
+      wheels.forEach((w, i) => { w.style.transform = `rotate(${x / (wheelSize[i] * rw / 858)}rad)`; });
+    }
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(roll); } };
+  addEventListener('scroll', ask, { passive: true });
+  new ResizeObserver(ask).observe(document.getElementById('reply'));
+  roll();
+}
+</script>
+</body>
+</html>
